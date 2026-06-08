@@ -10,14 +10,14 @@ qualifying = pd.read_csv("../dataset/raw/qualifying.csv")
 
 print("Merging datasets...")
 
-# Merge qualifying and results
+
 df = qualifying.merge(
     results,
     on=["raceId", "driverId", "constructorId"],
     how="inner"
 )
 
-# Add circuit information
+
 df = df.merge(
     races[["raceId", "circuitId"]],
     on="raceId",
@@ -42,7 +42,7 @@ df.columns = [
     "finishPosition"
 ]
 
-# Remove missing values
+
 df = df.dropna()
 
 print(f"Training samples: {len(df)}")
